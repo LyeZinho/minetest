@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sponge-schematic"
+version = "0.1.0"
+description = "Read/write/validate Sponge Schematic v3 (.schem, WorldEdit/FAWE format)"
+requires-python = ">=3.10"
+dependencies = ["nbtlib>=2.0.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["sponge_schematic*"]

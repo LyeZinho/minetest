@@ -1,0 +1,131 @@
+"""Textured isometric (2:1 dimetric) renderer for a voxel grid.
+
+Fixed camera, no perspective / real 3D engine: only three cube faces are ever
+visible (top, east, south), each is a texture warped into the matching
+rhombus/parallelogram with a plain affine transform, painted back-to-front.
+To look at a structure "from another angle", rotate the grid 90 degrees
+around Y before rendering (`rotate_y`) instead of moving a camera.
+"""
+from __future__ import annotations
+
+import numpy as np
+from PIL import Image
+
+from .block_mapping import BlockTextureMapper
+from .texture_atlas import ResourcePackTextures
+
+# Shading applied per face so the cube silhouette reads even with flat textures.
+_FACE_SHADE = {"top": 1.0, "east": 0.75, "south": 0.6}
+
+
+def rotate_y(grid: np.ndarray, times: int) -> np.ndarray:
+    """Rotates a (height, length, width) grid of block-id strings by 90*times
+    degrees around the vertical (y) axis. Keeps the renderer's single fixed
+    camera but lets the caller look at any of the 4 horizontal angles."""
+    times = times % 4
+    out = grid
+    for _ in range(times):
+        # swap length/width axes and flip one, i.e. rotate each horizontal (z,x) slice
+        out = np.flip(np.swapaxes(out, 1, 2), axis=2)
+    return out
+
+
+def _shade(img: Image.Image, factor: float) -> Image.Image:
+    if factor == 1.0:
+        return img
+    arr = np.array(img).astype(np.float32)
+    arr[..., :3] *= factor
+    np.clip(arr, 0, 255, out=arr)
+    return Image.fromarray(arr.astype("uint8"), "RGBA")
+
+
+def _affine_from_triangle(src_pts, dst_pts):
+    """Returns the 6 PIL AFFINE coefficients mapping dst-space back to src-space,
+    given 3 (src -> dst) point correspondences that define a parallelogram
+    (the 4th corner is implied: p3 = p1 + p2 - p0)."""
+    (sx0, sy0), (sx1, sy1), (sx2, sy2) = src_pts
+    (dx0, dy0), (dx1, dy1), (dx2, dy2) = dst_pts
+
+    # Forward: dst = A @ (src - src0) + dst0
+    src_mat = np.array([[sx1 - sx0, sx2 - sx0], [sy1 - sy0, sy2 - sy0]], dtype=float)
+    dst_mat = np.array([[dx1 - dx0, dx2 - dx0], [dy1 - dy0, dy2 - dy0]], dtype=float)
+    A = dst_mat @ np.linalg.inv(src_mat)
+    t = np.array([dx0, dy0]) - A @ np.array([sx0, sy0])
+
+    A_inv = np.linalg.inv(A)
+    t_inv = -A_inv @ t
+    a, b = A_inv[0]
+    d, e = A_inv[1]
+    return (a, b, t_inv[0], d, e, t_inv[1])
+
+
+def _warp_face(texture: Image.Image, dst_pts, canvas_size) -> Image.Image:
+    s = texture.size[0]
+    src_pts = [(0, 0), (s, 0), (0, s)]
+    coeffs = _affine_from_triangle(src_pts, dst_pts)
+    return texture.transform(canvas_size, Image.AFFINE, coeffs, resample=Image.NEAREST)
+
+
+def render_isometric(
+    grid: np.ndarray,
+    mapper: BlockTextureMapper,
+    textures: ResourcePackTextures,
+    tile_size: int = 32,
+    background=(54, 57, 63, 255),
+) -> Image.Image:
+    """`grid` is a numpy array of dtype object, shape (height, length, width), each
+    cell a block id string (or None/"" for air)."""
+    height, length, width = grid.shape
+    s = tile_size
+
+    canvas_w = (width + length) * s
+    canvas_h = (width + length) * (s // 2) + height * s + s
+    canvas = Image.new("RGBA", (canvas_w, canvas_h), background)
+    origin_x = length * s  # keeps everything in positive screen coordinates
+
+    def anchor(x: int, y: int, z: int) -> tuple[int, int]:
+        sx = origin_x + (x - z) * s
+        sy = (x + z) * (s // 2) - y * s + s
+        return sx, sy
+
+    def empty(y: int, z: int, x: int) -> bool:
+        if not (0 <= y < height and 0 <= z < length and 0 <= x < width):
+            return True
+        cell = grid[y, z, x]
+        return not cell or mapper.is_invisible(cell)
+
+    voxels = [
+        (y, z, x)
+        for y in range(height)
+        for z in range(length)
+        for x in range(width)
+        if not empty(y, z, x)
+    ]
+    voxels.sort(key=lambda p: (p[0], p[2] + p[1], p[2]))  # y, then x+z, then x: proven iso draw order
+
+    for y, z, x in voxels:
+        block_id = grid[y, z, x]
+        ax, ay = anchor(x, y, z)
+
+        if empty(y + 1, z, x):
+            tex = textures.get(mapper.texture_for(block_id, "top"))
+            dst = [(ax, ay), (ax + s, ay + s // 2), (ax - s, ay + s // 2)]
+            warped = _warp_face(tex, dst, canvas.size)
+            warped = _shade(warped, _FACE_SHADE["top"])
+            canvas.paste(warped, (0, 0), warped)
+
+        if empty(y, z, x + 1):
+            tex = textures.get(mapper.texture_for(block_id, "side"))
+            dst = [(ax + s, ay + s // 2), (ax, ay + s), (ax + s, ay + s // 2 + s)]
+            warped = _warp_face(tex, dst, canvas.size)
+            warped = _shade(warped, _FACE_SHADE["east"])
+            canvas.paste(warped, (0, 0), warped)
+
+        if empty(y, z + 1, x):
+            tex = textures.get(mapper.texture_for(block_id, "side"))
+            dst = [(ax - s, ay + s // 2), (ax, ay + s), (ax - s, ay + s // 2 + s)]
+            warped = _warp_face(tex, dst, canvas.size)
+            warped = _shade(warped, _FACE_SHADE["south"])
+            canvas.paste(warped, (0, 0), warped)
+
+    return canvas.crop(canvas.getbbox() or (0, 0, canvas_w, canvas_h))

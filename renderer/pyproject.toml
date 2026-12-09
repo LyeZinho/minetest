@@ -1,0 +1,19 @@
+[project]
+name = "citymustgrow-preview-renderer"
+version = "0.1.0"
+description = "Textured isometric renderer for Sponge Schematic v3 files, using a Minecraft resource pack as the texture source. No Minecraft/Minetest runtime dependency."
+requires-python = ">=3.10"
+dependencies = ["pillow>=10", "numpy>=1.26", "sponge-schematic"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["citymustgrow_preview_renderer*"]
+
+[tool.setuptools.package-data]
+citymustgrow_preview_renderer = ["block_textures.json"]

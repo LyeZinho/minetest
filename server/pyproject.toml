@@ -1,0 +1,23 @@
+[project]
+name = "citymustgrow-preview-server"
+version = "0.1.0"
+description = "Standalone MCP server exposing schema validation + isometric textured preview rendering for City Must Grow .schem files."
+requires-python = ">=3.10"
+dependencies = [
+  "mcp>=1.0",
+  "sponge-schematic",
+  "citymustgrow-preview-renderer",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+citymustgrow-preview-server = "citymustgrow_preview_server.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["citymustgrow_preview_server*"]
