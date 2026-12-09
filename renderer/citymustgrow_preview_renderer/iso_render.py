@@ -30,6 +30,24 @@ def rotate_y(grid: np.ndarray, times: int) -> np.ndarray:
     return out
 
 
+def cutaway(grid: np.ndarray, top: int = 0, near: int = 0) -> np.ndarray:
+    """Dollhouse-style interior view: clears (sets to air) the top `top` Y-layers
+    (removes the roof) and the nearest `near` rows of X and Z (removes the two
+    walls facing the camera), on a COPY of the grid. Apply after `rotate_y`
+    (so "near" always means "facing the current camera angle"). `top`/`near`
+    of 0 is a no-op (same grid returned, not copied)."""
+    if top <= 0 and near <= 0:
+        return grid
+    height, length, width = grid.shape
+    out = grid.copy()
+    if top > 0:
+        out[max(height - top, 0):, :, :] = ""
+    if near > 0:
+        out[:, max(length - near, 0):, :] = ""
+        out[:, :, max(width - near, 0):] = ""
+    return out
+
+
 def _shade(img: Image.Image, factor: float) -> Image.Image:
     if factor == 1.0:
         return img
@@ -72,6 +90,7 @@ def render_isometric(
     textures: ResourcePackTextures,
     tile_size: int = 32,
     background=(54, 57, 63, 255),
+    scale: float = 1.0,
 ) -> Image.Image:
     """`grid` is a numpy array of dtype object, shape (height, length, width), each
     cell a block id string (or None/"" for air)."""
@@ -128,4 +147,8 @@ def render_isometric(
             warped = _shade(warped, _FACE_SHADE["south"])
             canvas.paste(warped, (0, 0), warped)
 
-    return canvas.crop(canvas.getbbox() or (0, 0, canvas_w, canvas_h))
+    result = canvas.crop(canvas.getbbox() or (0, 0, canvas_w, canvas_h))
+    if scale != 1.0:
+        result = result.resize((max(1, round(result.width * scale)), max(1, round(result.height * scale))),
+                                Image.NEAREST)
+    return result
