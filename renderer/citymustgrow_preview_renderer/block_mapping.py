@@ -32,6 +32,12 @@ class BlockTextureMapper:
         entry = self.mapping.get(simple)
         bare_name = simple.split(":", 1)[-1]
         if entry:
+            # Doors need the untouched state (half=upper/lower), which strip_block_state
+            # just removed above -- look it up on the raw, unstripped block_id instead.
+            if "door_upper" in entry and "half=upper" in block_id:
+                return entry["door_upper"]
+            if "door_lower" in entry:
+                return entry["door_lower"]
             if face in entry:
                 return entry[face]
             if "all" in entry:

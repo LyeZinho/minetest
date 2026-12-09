@@ -1,35 +1,249 @@
 {
-  "minecraft:air": {"invisible": true},
-  "minecraft:cave_air": {"invisible": true},
-  "minecraft:stone": {"all": "stone"},
-  "minecraft:cobblestone": {"all": "cobblestone"},
-  "minecraft:mossy_cobblestone": {"all": "mossy_cobblestone"},
-  "minecraft:dirt": {"all": "dirt"},
-  "minecraft:grass_block": {"top": "grass_block_top", "side": "grass_block_side", "bottom": "dirt"},
-  "minecraft:sand": {"all": "sand"},
-  "minecraft:sandstone": {"top": "sandstone_top", "side": "sandstone", "bottom": "sandstone_bottom"},
-  "minecraft:gravel": {"all": "gravel"},
-  "minecraft:clay": {"all": "clay"},
-  "minecraft:glass": {"all": "glass"},
-  "minecraft:oak_planks": {"all": "oak_planks"},
-  "minecraft:oak_log": {"top": "oak_log_top", "bottom": "oak_log_top", "side": "oak_log"},
-  "minecraft:oak_leaves": {"all": "oak_leaves"},
-  "minecraft:oak_door": {"all": "oak_door_bottom"},
-  "minecraft:oak_stairs": {"all": "oak_planks"},
-  "minecraft:oak_slab": {"all": "oak_planks"},
-  "minecraft:torch": {"all": "torch"},
-  "minecraft:lantern": {"all": "lantern"},
-  "minecraft:glowstone": {"all": "glowstone"},
-  "minecraft:bell": {"all": "bell_side"},
-  "minecraft:stonecutter": {"top": "stonecutter_top", "side": "stonecutter_side", "bottom": "stonecutter_bottom"},
-  "minecraft:smithing_table": {"top": "smithing_table_top", "side": "smithing_table_side", "bottom": "smithing_table_bottom"},
-  "minecraft:cauldron": {"top": "cauldron_top", "side": "cauldron_side", "bottom": "cauldron_bottom"},
-  "minecraft:light_blue_glazed_terracotta": {"all": "light_blue_glazed_terracotta"},
-  "minecraft:bricks": {"all": "bricks"},
-  "minecraft:bookshelf": {"top": "oak_planks", "side": "bookshelf", "bottom": "oak_planks"},
-  "minecraft:ladder": {"all": "ladder"},
-  "minecraft:farmland": {"top": "farmland", "side": "dirt", "bottom": "dirt"},
-  "minecraft:water": {"all": "water_still"},
-  "minecraft:chest": {"all": "oak_planks"},
-  "minecraft:crafting_table": {"top": "crafting_table_top", "side": "crafting_table_front", "bottom": "oak_planks"}
+  "minecraft:acacia_door": {
+    "door_lower": "acacia_door_bottom",
+    "door_upper": "acacia_door_top"
+  },
+  "minecraft:acacia_log": {
+    "bottom": "acacia_log_top",
+    "side": "acacia_log",
+    "top": "acacia_log_top"
+  },
+  "minecraft:acacia_planks": {
+    "all": "acacia_planks"
+  },
+  "minecraft:acacia_slab": {
+    "all": "acacia_planks"
+  },
+  "minecraft:acacia_stairs": {
+    "all": "acacia_planks"
+  },
+  "minecraft:air": {
+    "invisible": true
+  },
+  "minecraft:bell": {
+    "all": "bell_side"
+  },
+  "minecraft:birch_door": {
+    "door_lower": "birch_door_bottom",
+    "door_upper": "birch_door_top"
+  },
+  "minecraft:birch_log": {
+    "bottom": "birch_log_top",
+    "side": "birch_log",
+    "top": "birch_log_top"
+  },
+  "minecraft:birch_planks": {
+    "all": "birch_planks"
+  },
+  "minecraft:birch_slab": {
+    "all": "birch_planks"
+  },
+  "minecraft:birch_stairs": {
+    "all": "birch_planks"
+  },
+  "minecraft:bookshelf": {
+    "bottom": "oak_planks",
+    "side": "bookshelf",
+    "top": "oak_planks"
+  },
+  "minecraft:bricks": {
+    "all": "bricks"
+  },
+  "minecraft:cauldron": {
+    "bottom": "cauldron_bottom",
+    "side": "cauldron_side",
+    "top": "cauldron_top"
+  },
+  "minecraft:cave_air": {
+    "invisible": true
+  },
+  "minecraft:cherry_door": {
+    "door_lower": "cherry_door_bottom",
+    "door_upper": "cherry_door_top"
+  },
+  "minecraft:cherry_log": {
+    "bottom": "cherry_log_top",
+    "side": "cherry_log",
+    "top": "cherry_log_top"
+  },
+  "minecraft:cherry_planks": {
+    "all": "cherry_planks"
+  },
+  "minecraft:cherry_slab": {
+    "all": "cherry_planks"
+  },
+  "minecraft:cherry_stairs": {
+    "all": "cherry_planks"
+  },
+  "minecraft:chest": {
+    "all": "oak_planks"
+  },
+  "minecraft:clay": {
+    "all": "clay"
+  },
+  "minecraft:cobblestone": {
+    "all": "cobblestone"
+  },
+  "minecraft:crafting_table": {
+    "bottom": "oak_planks",
+    "side": "crafting_table_front",
+    "top": "crafting_table_top"
+  },
+  "minecraft:dark_oak_door": {
+    "door_lower": "dark_oak_door_bottom",
+    "door_upper": "dark_oak_door_top"
+  },
+  "minecraft:dark_oak_log": {
+    "bottom": "dark_oak_log_top",
+    "side": "dark_oak_log",
+    "top": "dark_oak_log_top"
+  },
+  "minecraft:dark_oak_planks": {
+    "all": "dark_oak_planks"
+  },
+  "minecraft:dark_oak_slab": {
+    "all": "dark_oak_planks"
+  },
+  "minecraft:dark_oak_stairs": {
+    "all": "dark_oak_planks"
+  },
+  "minecraft:dirt": {
+    "all": "dirt"
+  },
+  "minecraft:farmland": {
+    "bottom": "dirt",
+    "side": "dirt",
+    "top": "farmland"
+  },
+  "minecraft:glass": {
+    "all": "glass"
+  },
+  "minecraft:glowstone": {
+    "all": "glowstone"
+  },
+  "minecraft:grass_block": {
+    "bottom": "dirt",
+    "side": "grass_block_side",
+    "top": "grass_block_top"
+  },
+  "minecraft:gravel": {
+    "all": "gravel"
+  },
+  "minecraft:jungle_door": {
+    "door_lower": "jungle_door_bottom",
+    "door_upper": "jungle_door_top"
+  },
+  "minecraft:jungle_log": {
+    "bottom": "jungle_log_top",
+    "side": "jungle_log",
+    "top": "jungle_log_top"
+  },
+  "minecraft:jungle_planks": {
+    "all": "jungle_planks"
+  },
+  "minecraft:jungle_slab": {
+    "all": "jungle_planks"
+  },
+  "minecraft:jungle_stairs": {
+    "all": "jungle_planks"
+  },
+  "minecraft:ladder": {
+    "all": "ladder"
+  },
+  "minecraft:lantern": {
+    "all": "lantern"
+  },
+  "minecraft:light_blue_glazed_terracotta": {
+    "all": "light_blue_glazed_terracotta"
+  },
+  "minecraft:mangrove_door": {
+    "door_lower": "mangrove_door_bottom",
+    "door_upper": "mangrove_door_top"
+  },
+  "minecraft:mangrove_log": {
+    "bottom": "mangrove_log_top",
+    "side": "mangrove_log",
+    "top": "mangrove_log_top"
+  },
+  "minecraft:mangrove_planks": {
+    "all": "mangrove_planks"
+  },
+  "minecraft:mangrove_slab": {
+    "all": "mangrove_planks"
+  },
+  "minecraft:mangrove_stairs": {
+    "all": "mangrove_planks"
+  },
+  "minecraft:mossy_cobblestone": {
+    "all": "mossy_cobblestone"
+  },
+  "minecraft:oak_door": {
+    "door_lower": "oak_door_bottom",
+    "door_upper": "oak_door_top"
+  },
+  "minecraft:oak_leaves": {
+    "all": "oak_leaves"
+  },
+  "minecraft:oak_log": {
+    "bottom": "oak_log_top",
+    "side": "oak_log",
+    "top": "oak_log_top"
+  },
+  "minecraft:oak_planks": {
+    "all": "oak_planks"
+  },
+  "minecraft:oak_slab": {
+    "all": "oak_planks"
+  },
+  "minecraft:oak_stairs": {
+    "all": "oak_planks"
+  },
+  "minecraft:sand": {
+    "all": "sand"
+  },
+  "minecraft:sandstone": {
+    "bottom": "sandstone_bottom",
+    "side": "sandstone",
+    "top": "sandstone_top"
+  },
+  "minecraft:smithing_table": {
+    "bottom": "smithing_table_bottom",
+    "side": "smithing_table_side",
+    "top": "smithing_table_top"
+  },
+  "minecraft:spruce_door": {
+    "door_lower": "spruce_door_bottom",
+    "door_upper": "spruce_door_top"
+  },
+  "minecraft:spruce_log": {
+    "bottom": "spruce_log_top",
+    "side": "spruce_log",
+    "top": "spruce_log_top"
+  },
+  "minecraft:spruce_planks": {
+    "all": "spruce_planks"
+  },
+  "minecraft:spruce_slab": {
+    "all": "spruce_planks"
+  },
+  "minecraft:spruce_stairs": {
+    "all": "spruce_planks"
+  },
+  "minecraft:stone": {
+    "all": "stone"
+  },
+  "minecraft:stonecutter": {
+    "bottom": "stonecutter_bottom",
+    "side": "stonecutter_side",
+    "top": "stonecutter_top"
+  },
+  "minecraft:torch": {
+    "all": "torch"
+  },
+  "minecraft:water": {
+    "all": "water_still"
+  },
+  "minecraft:white_bed": {
+    "all": "white_wool"
+  }
 }
