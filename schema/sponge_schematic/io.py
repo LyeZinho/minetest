@@ -52,14 +52,20 @@ def _write_varint_array(values: list[int]) -> bytes:
 
 
 def read_schem(path: str | Path) -> SpongeSchematic:
+    """Reads Sponge Schematic v1, v2 or v3. v3 nests block data under a
+    "Blocks" compound ("Schematic" > "Blocks" > "Palette"/"BlockStateData");
+    v1/v2 keep "Palette"/"BlockData" directly on the root compound. Only v3 is
+    ever *written* by this package (the decision in
+    docs/decisions/building-schema-and-preview-tool.md) — v1/v2 reading exists
+    so real-world WorldEdit exports (still commonly v2) can be imported."""
     nbt_file = nbtlib.load(path)
     root = nbt_file.root if hasattr(nbt_file, "root") else nbt_file
-    # Sponge v3 wraps everything under a "Schematic" compound.
+    # v3 wraps everything under a "Schematic" compound; v1/v2 don't.
     schematic = root.get("Schematic", root)
 
-    version = int(schematic.get("Version", -1))
-    if version != SUPPORTED_VERSION:
-        raise SchematicError(f"unsupported schematic version {version}, only v{SUPPORTED_VERSION} is supported")
+    version = int(schematic.get("Version", 1))
+    if version not in (1, 2, 3):
+        raise SchematicError(f"unsupported schematic version {version}, only v1-v3 are supported")
 
     width = int(schematic["Width"])
     height = int(schematic["Height"])
@@ -67,15 +73,21 @@ def read_schem(path: str | Path) -> SpongeSchematic:
     offset_tag = schematic.get("Offset")
     offset = tuple(int(v) for v in offset_tag) if offset_tag is not None else (0, 0, 0)
 
-    blocks_compound = schematic["Blocks"]
-    palette_compound = blocks_compound["Palette"]
+    if version == 3:
+        blocks_container = schematic["Blocks"]
+        raw_key = "BlockStateData"
+    else:
+        blocks_container = schematic
+        raw_key = "BlockData"
+
+    palette_compound = blocks_container["Palette"]
     palette = {str(name): int(idx) for name, idx in palette_compound.items()}
 
-    raw = bytes(blocks_compound["BlockStateData"])
+    raw = bytes(blocks_container[raw_key])
     blocks = _read_varint_array(raw)
 
     block_entities = []
-    for entry in blocks_compound.get("BlockEntities", []):
+    for entry in blocks_container.get("BlockEntities", []):
         block_entities.append(dict(entry))
 
     return SpongeSchematic(

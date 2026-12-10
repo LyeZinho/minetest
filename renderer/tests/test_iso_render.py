@@ -112,3 +112,38 @@ def test_render_scale_multiplies_output_size():
     bigger = render_isometric(_box_grid(), mapper, textures, tile_size=16, scale=2.0)
     assert bigger.width == base.width * 2
     assert bigger.height == base.height * 2
+
+
+def test_texture_for_probes_atlas_for_uncurated_derived_blocks():
+    # "cobblestone_wall" has no curated entry and no "cobblestone_wall.png" in any
+    # vanilla resource pack -- the probing fallback should find "cobblestone.png"
+    # (what the _wall suffix strips to) instead of a blind, wrong guess.
+    mapper = BlockTextureMapper()
+    textures = ResourcePackTextures(TEXTURE_PACK, tile_size=16)
+    name = mapper.texture_for("minecraft:cobblestone_wall", "side", textures=textures)
+    assert textures.has(name)
+    assert name == "cobblestone"
+
+
+def test_texture_for_probes_quartz_block_side_variant():
+    mapper = BlockTextureMapper()
+    textures = ResourcePackTextures(TEXTURE_PACK, tile_size=16)
+    name = mapper.texture_for("minecraft:quartz_block", "side", textures=textures)
+    assert textures.has(name)
+
+
+def test_render_speed_is_independent_of_canvas_size():
+    # Regression guard for the O(voxels * canvas_pixels) bug: warping straight
+    # into a canvas-sized image per face made large structures unusably slow
+    # (33s for ~2000 voxels before the tile-cache fix; must stay well under a
+    # second here). A wide-but-sparse grid keeps voxel count low while making
+    # the canvas itself large, which is exactly what tripped the old bug.
+    import time
+
+    grid = np.full((3, 3, 200), "", dtype=object)
+    grid[0, 1, ::20] = "minecraft:stone"  # 10 sparse voxels across a wide grid
+    mapper = BlockTextureMapper()
+    textures = ResourcePackTextures(TEXTURE_PACK, tile_size=16)
+    start = time.time()
+    render_isometric(grid, mapper, textures, tile_size=16)
+    assert time.time() - start < 2.0

@@ -52,12 +52,37 @@ def test_rejects_unsupported_version(tmp_path: Path):
     import nbtlib
     from nbtlib import tag
 
-    bad = nbtlib.File({"Schematic": tag.Compound({"Version": tag.Int(2), "Width": tag.Short(1),
+    bad = nbtlib.File({"Schematic": tag.Compound({"Version": tag.Int(99), "Width": tag.Short(1),
                                                     "Height": tag.Short(1), "Length": tag.Short(1)})})
     path = tmp_path / "bad.schem"
     bad.save(path, gzipped=True)
     with pytest.raises(SchematicError):
         read_schem(path)
+
+
+def test_reads_v2_flat_layout(tmp_path: Path):
+    # v1/v2 keep Palette/BlockData directly on the root compound (no "Blocks"
+    # sub-compound, no "Schematic" wrapper) -- real-world WorldEdit exports are
+    # still commonly v2, unlike what this package itself writes (v3 only).
+    import nbtlib
+    from nbtlib import tag
+
+    root = tag.Compound({
+        "Version": tag.Int(2),
+        "DataVersion": tag.Int(3700),
+        "Width": tag.Short(2),
+        "Height": tag.Short(1),
+        "Length": tag.Short(1),
+        "Palette": tag.Compound({"minecraft:air": tag.Int(0), "minecraft:stone": tag.Int(1)}),
+        "BlockData": tag.ByteArray([1, 0]),
+    })
+    path = tmp_path / "v2.schem"
+    nbtlib.File(root).save(path, gzipped=True)
+
+    loaded = read_schem(path)
+    assert (loaded.width, loaded.height, loaded.length) == (2, 1, 1)
+    assert loaded.block_at(0, 0, 0) == "minecraft:stone"
+    assert loaded.block_at(1, 0, 0) == "minecraft:air"
 
 
 def test_varint_round_trip_handles_large_palette():

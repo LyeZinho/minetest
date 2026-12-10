@@ -3,6 +3,12 @@
     "door_lower": "acacia_door_bottom",
     "door_upper": "acacia_door_top"
   },
+  "minecraft:acacia_fence": {
+    "all": "acacia_planks"
+  },
+  "minecraft:acacia_fence_gate": {
+    "all": "acacia_planks"
+  },
   "minecraft:acacia_log": {
     "bottom": "acacia_log_top",
     "side": "acacia_log",
@@ -17,6 +23,9 @@
   "minecraft:acacia_stairs": {
     "all": "acacia_planks"
   },
+  "minecraft:acacia_wood": {
+    "all": "acacia_log"
+  },
   "minecraft:air": {
     "invisible": true
   },
@@ -26,6 +35,12 @@
   "minecraft:birch_door": {
     "door_lower": "birch_door_bottom",
     "door_upper": "birch_door_top"
+  },
+  "minecraft:birch_fence": {
+    "all": "birch_planks"
+  },
+  "minecraft:birch_fence_gate": {
+    "all": "birch_planks"
   },
   "minecraft:birch_log": {
     "bottom": "birch_log_top",
@@ -41,13 +56,27 @@
   "minecraft:birch_stairs": {
     "all": "birch_planks"
   },
+  "minecraft:birch_wood": {
+    "all": "birch_log"
+  },
   "minecraft:bookshelf": {
     "bottom": "oak_planks",
     "side": "bookshelf",
     "top": "oak_planks"
   },
+  "minecraft:brick_slab": {
+    "all": "bricks"
+  },
+  "minecraft:brick_stairs": {
+    "all": "bricks"
+  },
   "minecraft:bricks": {
     "all": "bricks"
+  },
+  "minecraft:campfire": {
+    "bottom": "campfire_log",
+    "side": "campfire_log_lit",
+    "top": "campfire_fire"
   },
   "minecraft:cauldron": {
     "bottom": "cauldron_bottom",
@@ -60,6 +89,12 @@
   "minecraft:cherry_door": {
     "door_lower": "cherry_door_bottom",
     "door_upper": "cherry_door_top"
+  },
+  "minecraft:cherry_fence": {
+    "all": "cherry_planks"
+  },
+  "minecraft:cherry_fence_gate": {
+    "all": "cherry_planks"
   },
   "minecraft:cherry_log": {
     "bottom": "cherry_log_top",
@@ -74,6 +109,9 @@
   },
   "minecraft:cherry_stairs": {
     "all": "cherry_planks"
+  },
+  "minecraft:cherry_wood": {
+    "all": "cherry_log"
   },
   "minecraft:chest": {
     "all": "oak_planks"
@@ -93,6 +131,12 @@
     "door_lower": "dark_oak_door_bottom",
     "door_upper": "dark_oak_door_top"
   },
+  "minecraft:dark_oak_fence": {
+    "all": "dark_oak_planks"
+  },
+  "minecraft:dark_oak_fence_gate": {
+    "all": "dark_oak_planks"
+  },
   "minecraft:dark_oak_log": {
     "bottom": "dark_oak_log_top",
     "side": "dark_oak_log",
@@ -106,6 +150,9 @@
   },
   "minecraft:dark_oak_stairs": {
     "all": "dark_oak_planks"
+  },
+  "minecraft:dark_oak_wood": {
+    "all": "dark_oak_log"
   },
   "minecraft:dirt": {
     "all": "dirt"
@@ -133,6 +180,12 @@
     "door_lower": "jungle_door_bottom",
     "door_upper": "jungle_door_top"
   },
+  "minecraft:jungle_fence": {
+    "all": "jungle_planks"
+  },
+  "minecraft:jungle_fence_gate": {
+    "all": "jungle_planks"
+  },
   "minecraft:jungle_log": {
     "bottom": "jungle_log_top",
     "side": "jungle_log",
@@ -147,6 +200,9 @@
   "minecraft:jungle_stairs": {
     "all": "jungle_planks"
   },
+  "minecraft:jungle_wood": {
+    "all": "jungle_log"
+  },
   "minecraft:ladder": {
     "all": "ladder"
   },
@@ -159,6 +215,12 @@
   "minecraft:mangrove_door": {
     "door_lower": "mangrove_door_bottom",
     "door_upper": "mangrove_door_top"
+  },
+  "minecraft:mangrove_fence": {
+    "all": "mangrove_planks"
+  },
+  "minecraft:mangrove_fence_gate": {
+    "all": "mangrove_planks"
   },
   "minecraft:mangrove_log": {
     "bottom": "mangrove_log_top",
@@ -174,12 +236,21 @@
   "minecraft:mangrove_stairs": {
     "all": "mangrove_planks"
   },
+  "minecraft:mangrove_wood": {
+    "all": "mangrove_log"
+  },
   "minecraft:mossy_cobblestone": {
     "all": "mossy_cobblestone"
   },
   "minecraft:oak_door": {
     "door_lower": "oak_door_bottom",
     "door_upper": "oak_door_top"
+  },
+  "minecraft:oak_fence": {
+    "all": "oak_planks"
+  },
+  "minecraft:oak_fence_gate": {
+    "all": "oak_planks"
   },
   "minecraft:oak_leaves": {
     "all": "oak_leaves"
@@ -198,6 +269,9 @@
   "minecraft:oak_stairs": {
     "all": "oak_planks"
   },
+  "minecraft:oak_wood": {
+    "all": "oak_log"
+  },
   "minecraft:sand": {
     "all": "sand"
   },
@@ -215,6 +289,12 @@
     "door_lower": "spruce_door_bottom",
     "door_upper": "spruce_door_top"
   },
+  "minecraft:spruce_fence": {
+    "all": "spruce_planks"
+  },
+  "minecraft:spruce_fence_gate": {
+    "all": "spruce_planks"
+  },
   "minecraft:spruce_log": {
     "bottom": "spruce_log_top",
     "side": "spruce_log",
@@ -229,6 +309,9 @@
   "minecraft:spruce_stairs": {
     "all": "spruce_planks"
   },
+  "minecraft:spruce_wood": {
+    "all": "spruce_log"
+  },
   "minecraft:stone": {
     "all": "stone"
   },
@@ -236,6 +319,30 @@
     "bottom": "stonecutter_bottom",
     "side": "stonecutter_side",
     "top": "stonecutter_top"
+  },
+  "minecraft:stripped_acacia_wood": {
+    "all": "stripped_acacia_log"
+  },
+  "minecraft:stripped_birch_wood": {
+    "all": "stripped_birch_log"
+  },
+  "minecraft:stripped_cherry_wood": {
+    "all": "stripped_cherry_log"
+  },
+  "minecraft:stripped_dark_oak_wood": {
+    "all": "stripped_dark_oak_log"
+  },
+  "minecraft:stripped_jungle_wood": {
+    "all": "stripped_jungle_log"
+  },
+  "minecraft:stripped_mangrove_wood": {
+    "all": "stripped_mangrove_log"
+  },
+  "minecraft:stripped_oak_wood": {
+    "all": "stripped_oak_log"
+  },
+  "minecraft:stripped_spruce_wood": {
+    "all": "stripped_spruce_log"
   },
   "minecraft:torch": {
     "all": "torch"

@@ -35,12 +35,13 @@ class ResourcePackTextures:
         self.zip_path = Path(zip_path)
         self.tile_size = tile_size
         self._zip = zipfile.ZipFile(self.zip_path)
+        self._names = set(self._zip.namelist())
         self._cache: dict[str, Image.Image] = {}
         self._missing = _missing_texture(tile_size)
         self.missing_names: set[str] = set()
 
     def has(self, texture_name: str) -> bool:
-        return f"assets/minecraft/textures/block/{texture_name}.png" in self._zip.namelist()
+        return f"assets/minecraft/textures/block/{texture_name}.png" in self._names
 
     def get(self, texture_name: str) -> Image.Image:
         if texture_name in self._cache:

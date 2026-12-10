@@ -77,6 +77,24 @@ def _affine_from_triangle(src_pts, dst_pts):
     return (a, b, t_inv[0], d, e, t_inv[1])
 
 
+def _face_specs(s: int) -> dict:
+    """Per-face geometry in LOCAL coordinates (independent of any voxel's
+    position): a small canvas size, the 3 destination points a texture square
+    warps to inside it, and the offset to paste that small canvas at relative
+    to a voxel's screen anchor. Precomputing this once (vs. per voxel, in
+    absolute canvas coordinates) is what makes rendering large structures
+    fast: each face is warped into a tile-sized image, not a canvas-sized one."""
+    half = s // 2
+    return {
+        "top": {"size": (2 * s, s), "dst": [(s, 0), (2 * s, half), (0, half)],
+                "offset": (-s, 0)},
+        "east": {"size": (s, s), "dst": [(s, 0), (0, half), (s, s)],
+                 "offset": (0, half)},
+        "south": {"size": (s, s), "dst": [(0, 0), (s, half), (0, s)],
+                  "offset": (-s, half)},
+    }
+
+
 def _warp_face(texture: Image.Image, dst_pts, canvas_size) -> Image.Image:
     s = texture.size[0]
     src_pts = [(0, 0), (s, 0), (0, s)]
@@ -96,6 +114,19 @@ def render_isometric(
     cell a block id string (or None/"" for air)."""
     height, length, width = grid.shape
     s = tile_size
+    specs = _face_specs(s)
+    tile_cache: dict[tuple[str, str], Image.Image] = {}
+
+    def warped_tile(face: str, block_id: str) -> Image.Image:
+        texture_name = mapper.texture_for(block_id, "top" if face == "top" else "side", textures=textures)
+        key = (face, texture_name)
+        cached = tile_cache.get(key)
+        if cached is None:
+            spec = specs[face]
+            tex = textures.get(texture_name)
+            cached = _shade(_warp_face(tex, spec["dst"], spec["size"]), _FACE_SHADE[face])
+            tile_cache[key] = cached
+        return cached
 
     canvas_w = (width + length) * s
     canvas_h = (width + length) * (s // 2) + height * s + s
@@ -127,25 +158,19 @@ def render_isometric(
         ax, ay = anchor(x, y, z)
 
         if empty(y + 1, z, x):
-            tex = textures.get(mapper.texture_for(block_id, "top"))
-            dst = [(ax, ay), (ax + s, ay + s // 2), (ax - s, ay + s // 2)]
-            warped = _warp_face(tex, dst, canvas.size)
-            warped = _shade(warped, _FACE_SHADE["top"])
-            canvas.paste(warped, (0, 0), warped)
+            tile = warped_tile("top", block_id)
+            ox, oy = specs["top"]["offset"]
+            canvas.paste(tile, (ax + ox, ay + oy), tile)
 
         if empty(y, z, x + 1):
-            tex = textures.get(mapper.texture_for(block_id, "side"))
-            dst = [(ax + s, ay + s // 2), (ax, ay + s), (ax + s, ay + s // 2 + s)]
-            warped = _warp_face(tex, dst, canvas.size)
-            warped = _shade(warped, _FACE_SHADE["east"])
-            canvas.paste(warped, (0, 0), warped)
+            tile = warped_tile("east", block_id)
+            ox, oy = specs["east"]["offset"]
+            canvas.paste(tile, (ax + ox, ay + oy), tile)
 
         if empty(y, z + 1, x):
-            tex = textures.get(mapper.texture_for(block_id, "side"))
-            dst = [(ax - s, ay + s // 2), (ax, ay + s), (ax - s, ay + s // 2 + s)]
-            warped = _warp_face(tex, dst, canvas.size)
-            warped = _shade(warped, _FACE_SHADE["south"])
-            canvas.paste(warped, (0, 0), warped)
+            tile = warped_tile("south", block_id)
+            ox, oy = specs["south"]["offset"]
+            canvas.paste(tile, (ax + ox, ay + oy), tile)
 
     result = canvas.crop(canvas.getbbox() or (0, 0, canvas_w, canvas_h))
     if scale != 1.0:
