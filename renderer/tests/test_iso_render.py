@@ -114,6 +114,53 @@ def test_render_scale_multiplies_output_size():
     assert bigger.height == base.height * 2
 
 
+def test_solid_wall_has_no_gaps_between_tiles():
+    # Regression guard: the east/south face tile canvas was once one `half`
+    # short of the true parallelogram bounding box (cropped off the implied
+    # 4th corner), which left a visible diagonal gap pattern between every
+    # adjacent voxel's face tile on any flat multi-block wall -- a single
+    # isolated voxel (as in the other tests here) couldn't expose it. Gaps
+    # show as the (opaque) background colour peeking through, not as
+    # transparency -- render_isometric() fills the whole canvas with
+    # `background` up front, so a hole is just an un-pasted-over background
+    # pixel that's surrounded by wall rather than connected to the real
+    # background outside the silhouette.
+    import numpy as np
+
+    mapper = BlockTextureMapper()
+    textures = ResourcePackTextures(TEXTURE_PACK, tile_size=16)
+    background = (54, 57, 63, 255)
+    grid = np.full((3, 1, 6), "minecraft:stone", dtype=object)
+    img = render_isometric(grid, mapper, textures, tile_size=16, background=background)
+
+    arr = np.array(img)
+    is_background = np.all(arr == np.array(background), axis=-1)
+    h, w = is_background.shape
+    seen = np.zeros_like(is_background, dtype=bool)
+    # Seed from every border pixel, not just one corner: the canvas is sized
+    # tight to the shape's silhouette, so "outside the wall" background can
+    # legitimately be split into several disconnected corners/edges that
+    # never touch each other -- only a pocket that touches NO border at all
+    # is a genuine interior hole (a tiling gap).
+    stack = []
+    border = [(0, x) for x in range(w)] + [(h - 1, x) for x in range(w)] + \
+             [(y, 0) for y in range(h)] + [(y, w - 1) for y in range(h)]
+    for y, x in border:
+        if is_background[y, x] and not seen[y, x]:
+            seen[y, x] = True
+            stack.append((y, x))
+    while stack:
+        y, x = stack.pop()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ny, nx = y + dy, x + dx
+            if 0 <= ny < h and 0 <= nx < w and not seen[ny, nx] and is_background[ny, nx]:
+                seen[ny, nx] = True
+                stack.append((ny, nx))
+
+    trapped_background = is_background & (~seen)
+    assert trapped_background.sum() == 0
+
+
 def test_texture_for_probes_atlas_for_uncurated_derived_blocks():
     # "cobblestone_wall" has no curated entry and no "cobblestone_wall.png" in any
     # vanilla resource pack -- the probing fallback should find "cobblestone.png"

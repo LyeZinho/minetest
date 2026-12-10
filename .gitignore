@@ -6,3 +6,8 @@ __pycache__/
 /schema/build/
 /renderer/build/
 /server/build/
+
+# Third-party reference .schem files dropped here for local analysis/comparison
+# only (see docs/decisions/building-schema-and-preview-tool.md in city-must-grow):
+# never an asset of the mod, never committed.
+*.schem

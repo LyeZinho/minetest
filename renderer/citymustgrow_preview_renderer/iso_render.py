@@ -83,14 +83,21 @@ def _face_specs(s: int) -> dict:
     warps to inside it, and the offset to paste that small canvas at relative
     to a voxel's screen anchor. Precomputing this once (vs. per voxel, in
     absolute canvas coordinates) is what makes rendering large structures
-    fast: each face is warped into a tile-sized image, not a canvas-sized one."""
+    fast: each face is warped into a tile-sized image, not a canvas-sized one.
+
+    east/south are PARALLELOGRAMS, not rectangles: their implied 4th corner
+    (p1 + p2 - p0) sits a further `half` below the two named points reach, so
+    the canvas must be `s + half` tall, not `s` -- using just `s` silently
+    cropped off that bottom sliver, which is exactly the overlap neighbouring
+    voxels need to tile without a gap (caused a visible diagonal-cut/gap
+    pattern across any flat wall of repeated blocks)."""
     half = s // 2
     return {
         "top": {"size": (2 * s, s), "dst": [(s, 0), (2 * s, half), (0, half)],
                 "offset": (-s, 0)},
-        "east": {"size": (s, s), "dst": [(s, 0), (0, half), (s, s)],
+        "east": {"size": (s, s + half), "dst": [(s, 0), (0, half), (s, s)],
                  "offset": (0, half)},
-        "south": {"size": (s, s), "dst": [(0, 0), (s, half), (0, s)],
+        "south": {"size": (s, s + half), "dst": [(0, 0), (s, half), (0, s)],
                   "offset": (-s, half)},
     }
 
