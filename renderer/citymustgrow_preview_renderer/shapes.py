@@ -35,6 +35,19 @@ def _cells(block_id: str) -> list[tuple[int, int, int]]:
             return full
         layer = 1 if "type=top" in block_id else 0
         return [c for c in full if c[0] == layer]
+    if name.endswith("_trapdoor"):
+        if "open=true" in block_id:
+            # An open trapdoor stands against the side its facing points away from.
+            facing = _FACING.search(block_id)
+            against = {"east": lambda sz, sx: sx == 0, "west": lambda sz, sx: sx == 1,
+                       "south": lambda sz, sx: sz == 0, "north": lambda sz, sx: sz == 1}[
+                facing.group(1) if facing else "north"]
+            return [c for c in full if against(c[1], c[2])]
+        layer = 1 if "half=top" in block_id else 0
+        return [c for c in full if c[0] == layer]
+    if name.endswith("_fence"):
+        # A rail at half-block resolution: the lower layer, low enough to read as a fence, not a wall.
+        return [c for c in full if c[0] == 0]
     if name.endswith("_bed") or name.endswith("_carpet"):
         return [c for c in full if c[0] == 0]
     if name.endswith(_SMALL):
