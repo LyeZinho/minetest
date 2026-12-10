@@ -122,10 +122,16 @@
   "minecraft:cobblestone": {
     "all": "cobblestone"
   },
+  "minecraft:cobblestone_wall": {
+    "all": "cobblestone"
+  },
   "minecraft:crafting_table": {
     "bottom": "oak_planks",
     "side": "crafting_table_front",
     "top": "crafting_table_top"
+  },
+  "minecraft:cut_sandstone_slab": {
+    "all": "cut_sandstone"
   },
   "minecraft:dark_oak_door": {
     "door_lower": "dark_oak_door_bottom",
@@ -245,6 +251,9 @@
   "minecraft:mossy_cobblestone": {
     "all": "mossy_cobblestone"
   },
+  "minecraft:mossy_stone_bricks": {
+    "all": "mossy_stone_bricks"
+  },
   "minecraft:oak_door": {
     "door_lower": "oak_door_bottom",
     "door_upper": "oak_door_top"
@@ -283,6 +292,9 @@
     "side": "sandstone",
     "top": "sandstone_top"
   },
+  "minecraft:sandstone_wall": {
+    "all": "sandstone"
+  },
   "minecraft:smithing_table": {
     "bottom": "smithing_table_bottom",
     "side": "smithing_table_side",
@@ -290,6 +302,15 @@
   },
   "minecraft:smooth_sandstone": {
     "all": "sandstone_top"
+  },
+  "minecraft:smooth_sandstone_slab": {
+    "all": "sandstone_top"
+  },
+  "minecraft:smooth_sandstone_stairs": {
+    "all": "sandstone_top"
+  },
+  "minecraft:smooth_stone_slab": {
+    "all": "smooth_stone"
   },
   "minecraft:spruce_door": {
     "door_lower": "spruce_door_bottom",
@@ -325,6 +346,9 @@
     "all": "stone_bricks"
   },
   "minecraft:stone_brick_stairs": {
+    "all": "stone_bricks"
+  },
+  "minecraft:stone_brick_wall": {
     "all": "stone_bricks"
   },
   "minecraft:stonecutter": {
