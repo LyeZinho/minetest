@@ -2,6 +2,7 @@ from .iso_render import render_isometric, rotate_y, cutaway
 from .block_mapping import BlockTextureMapper, strip_block_state
 from .texture_atlas import ResourcePackTextures
 from .schematic_grid import schematic_to_grid
+from .shapes import expand_shapes
 
 __all__ = [
     "render_isometric",
@@ -11,4 +12,5 @@ __all__ = [
     "strip_block_state",
     "ResourcePackTextures",
     "schematic_to_grid",
+    "expand_shapes",
 ]

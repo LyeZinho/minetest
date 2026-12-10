@@ -116,33 +116,51 @@ def render_isometric(
     tile_size: int = 32,
     background=(54, 57, 63, 255),
     scale: float = 1.0,
+    subdiv: int = 1,
 ) -> Image.Image:
     """`grid` is a numpy array of dtype object, shape (height, length, width), each
-    cell a block id string (or None/"" for air)."""
-    height, length, width = grid.shape
-    s = tile_size
-    specs = _face_specs(s)
-    tile_cache: dict[tuple[str, str], Image.Image] = {}
+    cell a block id string (or None/"" for air).
 
-    def warped_tile(face: str, block_id: str) -> Image.Image:
+    `subdiv=2` says the grid is at half-block resolution (see `shapes.expand_shapes`):
+    each cell is drawn half a tile wide with the quarter of the block's texture
+    that falls on it, so a whole block still shows its whole texture once."""
+    if subdiv not in (1, 2):
+        raise ValueError(f"subdiv must be 1 or 2, got {subdiv}")
+    height, length, width = grid.shape
+    s = tile_size // subdiv
+    specs = _face_specs(s)
+    tile_cache: dict[tuple, Image.Image] = {}
+
+    def warped_tile(face: str, block_id: str, y: int, z: int, x: int) -> Image.Image:
         texture_name = mapper.texture_for(block_id, "top" if face == "top" else "side", textures=textures)
-        key = (face, texture_name)
+        if subdiv == 1:
+            quarter = (0, 0)
+        elif face == "top":
+            quarter = (x % 2, z % 2)
+        else:
+            quarter = ((z if face == "east" else x) % 2, 1 - y % 2)
+        key = (face, texture_name, quarter)
         cached = tile_cache.get(key)
         if cached is None:
             spec = specs[face]
             tex = textures.get(texture_name)
+            if subdiv == 2:
+                u, v = quarter[0] * s, quarter[1] * s
+                tex = tex.crop((u, v, u + s, v + s))
             cached = _shade(_warp_face(tex, spec["dst"], spec["size"]), _FACE_SHADE[face])
             tile_cache[key] = cached
         return cached
 
     canvas_w = (width + length) * s
-    canvas_h = (width + length) * (s // 2) + height * s + s
+    canvas_h = (width + length) * (s // 2) + height * s
     canvas = Image.new("RGBA", (canvas_w, canvas_h), background)
     origin_x = length * s  # keeps everything in positive screen coordinates
 
     def anchor(x: int, y: int, z: int) -> tuple[int, int]:
         sx = origin_x + (x - z) * s
-        sy = (x + z) * (s // 2) - y * s + s
+        # The top layer's far corner sits on the canvas's top edge: measured down from there, so a
+        # tall grid's upper back corner is never cut off (it was, when this counted up from y=1).
+        sy = (x + z) * (s // 2) + (height - 1 - y) * s
         return sx, sy
 
     def empty(y: int, z: int, x: int) -> bool:
@@ -165,17 +183,17 @@ def render_isometric(
         ax, ay = anchor(x, y, z)
 
         if empty(y + 1, z, x):
-            tile = warped_tile("top", block_id)
+            tile = warped_tile("top", block_id, y, z, x)
             ox, oy = specs["top"]["offset"]
             canvas.paste(tile, (ax + ox, ay + oy), tile)
 
         if empty(y, z, x + 1):
-            tile = warped_tile("east", block_id)
+            tile = warped_tile("east", block_id, y, z, x)
             ox, oy = specs["east"]["offset"]
             canvas.paste(tile, (ax + ox, ay + oy), tile)
 
         if empty(y, z + 1, x):
-            tile = warped_tile("south", block_id)
+            tile = warped_tile("south", block_id, y, z, x)
             ox, oy = specs["south"]["offset"]
             canvas.paste(tile, (ax + ox, ay + oy), tile)
 

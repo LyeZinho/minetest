@@ -165,12 +165,15 @@
   "minecraft:glass": {
     "all": "glass"
   },
+  "minecraft:glass_pane": {
+    "all": "glass"
+  },
   "minecraft:glowstone": {
     "all": "glowstone"
   },
   "minecraft:grass_block": {
     "bottom": "dirt",
-    "side": "grass_block_side",
+    "side": "dirt",
     "top": "grass_block_top"
   },
   "minecraft:gravel": {
@@ -285,6 +288,9 @@
     "side": "smithing_table_side",
     "top": "smithing_table_top"
   },
+  "minecraft:smooth_sandstone": {
+    "all": "sandstone_top"
+  },
   "minecraft:spruce_door": {
     "door_lower": "spruce_door_bottom",
     "door_upper": "spruce_door_top"
@@ -314,6 +320,12 @@
   },
   "minecraft:stone": {
     "all": "stone"
+  },
+  "minecraft:stone_brick_slab": {
+    "all": "stone_bricks"
+  },
+  "minecraft:stone_brick_stairs": {
+    "all": "stone_bricks"
   },
   "minecraft:stonecutter": {
     "bottom": "stonecutter_bottom",

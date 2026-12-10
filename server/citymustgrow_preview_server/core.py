@@ -14,6 +14,7 @@ from citymustgrow_preview_renderer import (
     BlockTextureMapper,
     ResourcePackTextures,
     cutaway,
+    expand_shapes,
     render_isometric,
     rotate_y,
     schematic_to_grid,
@@ -78,9 +79,10 @@ class PreviewSession:
             raise KeyError(f"unknown session_id {session_id!r}; call load_schematic first")
         if angle not in VIEW_ANGLES:
             raise ValueError(f"angle must be one of {sorted(VIEW_ANGLES)}, got {angle!r}")
-        grid = rotate_y(self._grids[session_id], VIEW_ANGLES[angle])
-        grid = cutaway(grid, top=cutaway_roof, near=cutaway_walls)
-        image = render_isometric(grid, self._mapper, self._textures, tile_size=self._tile_size, scale=scale)
+        # Half-block resolution, so stairs and slabs show their shape (a roof reads as a slope).
+        grid = rotate_y(expand_shapes(self._grids[session_id]), VIEW_ANGLES[angle])
+        grid = cutaway(grid, top=2 * cutaway_roof, near=2 * cutaway_walls)
+        image = render_isometric(grid, self._mapper, self._textures, tile_size=self._tile_size, scale=scale, subdiv=2)
         out = Path(out_path)
         out.parent.mkdir(parents=True, exist_ok=True)
         image.save(out)

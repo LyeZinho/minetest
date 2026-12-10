@@ -15,6 +15,16 @@ from PIL import Image
 
 MISSING_TEXTURE_SIZE = 16
 
+# Textures the game ships in grey and colours by biome at draw time; plains' colours here.
+_GRASS = (121, 192, 90)
+_FOLIAGE = (72, 181, 24)
+TINTS = {
+    "grass_block_top": _GRASS, "short_grass": _GRASS, "tall_grass_top": _GRASS, "tall_grass_bottom": _GRASS,
+    "fern": _GRASS, "large_fern_top": _GRASS, "large_fern_bottom": _GRASS,
+    "oak_leaves": _FOLIAGE, "jungle_leaves": _FOLIAGE, "acacia_leaves": _FOLIAGE, "dark_oak_leaves": _FOLIAGE,
+    "mangrove_leaves": _FOLIAGE, "spruce_leaves": (97, 153, 97), "birch_leaves": (128, 167, 85),
+}
+
 
 def _missing_texture(size: int) -> Image.Image:
     """Classic magenta/black 'missing texture' checkerboard, same idea as Minecraft's own."""
@@ -56,6 +66,11 @@ class ResourcePackTextures:
         else:
             if img.size != (self.tile_size, self.tile_size):
                 img = img.resize((self.tile_size, self.tile_size), Image.NEAREST)
+            tint = TINTS.get(texture_name)
+            if tint:
+                r, g, b, a = img.split()
+                img = Image.merge("RGBA", (r.point(lambda v: v * tint[0] // 255), g.point(lambda v: v * tint[1] // 255),
+                                           b.point(lambda v: v * tint[2] // 255), a))
         self._cache[texture_name] = img
         return img
 
