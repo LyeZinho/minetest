@@ -59,6 +59,12 @@
   "minecraft:birch_wood": {
     "all": "birch_log"
   },
+  "minecraft:black_carpet": {
+    "all": "black_wool"
+  },
+  "minecraft:blue_carpet": {
+    "all": "blue_wool"
+  },
   "minecraft:bookshelf": {
     "bottom": "oak_planks",
     "side": "bookshelf",
@@ -73,10 +79,13 @@
   "minecraft:bricks": {
     "all": "bricks"
   },
+  "minecraft:brown_carpet": {
+    "all": "brown_wool"
+  },
   "minecraft:campfire": {
     "bottom": "campfire_log",
-    "side": "campfire_log_lit",
-    "top": "campfire_fire"
+    "side": "campfire_log",
+    "top": "campfire_log"
   },
   "minecraft:cauldron": {
     "bottom": "cauldron_bottom",
@@ -114,7 +123,9 @@
     "all": "cherry_log"
   },
   "minecraft:chest": {
-    "all": "oak_planks"
+    "top": "barrel_bottom",
+    "side": "barrel_side",
+    "bottom": "barrel_bottom"
   },
   "minecraft:clay": {
     "all": "clay"
@@ -132,6 +143,9 @@
   },
   "minecraft:cut_sandstone_slab": {
     "all": "cut_sandstone"
+  },
+  "minecraft:cyan_carpet": {
+    "all": "cyan_wool"
   },
   "minecraft:dark_oak_door": {
     "door_lower": "dark_oak_door_bottom",
@@ -185,6 +199,12 @@
   "minecraft:gravel": {
     "all": "gravel"
   },
+  "minecraft:gray_carpet": {
+    "all": "gray_wool"
+  },
+  "minecraft:green_carpet": {
+    "all": "green_wool"
+  },
   "minecraft:jungle_door": {
     "door_lower": "jungle_door_bottom",
     "door_upper": "jungle_door_top"
@@ -218,8 +238,20 @@
   "minecraft:lantern": {
     "all": "lantern"
   },
+  "minecraft:light_blue_carpet": {
+    "all": "light_blue_wool"
+  },
   "minecraft:light_blue_glazed_terracotta": {
     "all": "light_blue_glazed_terracotta"
+  },
+  "minecraft:light_gray_carpet": {
+    "all": "light_gray_wool"
+  },
+  "minecraft:lime_carpet": {
+    "all": "lime_wool"
+  },
+  "minecraft:magenta_carpet": {
+    "all": "magenta_wool"
   },
   "minecraft:mangrove_door": {
     "door_lower": "mangrove_door_bottom",
@@ -283,6 +315,18 @@
   },
   "minecraft:oak_wood": {
     "all": "oak_log"
+  },
+  "minecraft:orange_carpet": {
+    "all": "orange_wool"
+  },
+  "minecraft:pink_carpet": {
+    "all": "pink_wool"
+  },
+  "minecraft:purple_carpet": {
+    "all": "purple_wool"
+  },
+  "minecraft:red_carpet": {
+    "all": "red_wool"
   },
   "minecraft:sand": {
     "all": "sand"
@@ -388,5 +432,11 @@
   },
   "minecraft:white_bed": {
     "all": "white_wool"
+  },
+  "minecraft:white_carpet": {
+    "all": "white_wool"
+  },
+  "minecraft:yellow_carpet": {
+    "all": "yellow_wool"
   }
 }

@@ -48,7 +48,7 @@ def _cells(block_id: str) -> list[tuple[int, int, int]]:
     if name.endswith("_fence"):
         # A rail at half-block resolution: the lower layer, low enough to read as a fence, not a wall.
         return [c for c in full if c[0] == 0]
-    if name.endswith("_bed") or name.endswith("_carpet"):
+    if name.endswith("_bed") or name.endswith("_carpet") or name == "campfire":
         return [c for c in full if c[0] == 0]
     if name.endswith(_SMALL):
         return [(0, 0, 0)]
