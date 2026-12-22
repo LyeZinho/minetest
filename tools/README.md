@@ -32,7 +32,7 @@ Each structure gets one sheet `<name>.png` and a folder `<name>/` with every vie
 | `no_roof` | the roof off, every wall standing |
 | `no_walls` | the walls off: the roof, the floors and what stands on them |
 | `open` | a doll's house: the roof off and the two walls towards the camera (partitions stay) |
-| `interior` | only the floors, the stairs and the furniture |
+| `interior` | only the floors, the stairs, the furniture and the boards and doors a storey is divided with |
 | `storey N` | one per storey: that floor with all that is over it taken off |
 
 `--views exterior,open,storeys` picks some, `--tile 32` draws bigger, `--pad`, `--cols`.
@@ -44,3 +44,19 @@ built over the highest room counts as roof (a tower's stone cap has no roof role
 has no roles: for those the server's `cutaway_roof`/`cutaway_walls` (by counts) still apply.
 
 ![layers of a house](../docs/examples/layers/house_11x13_2f4b_oak_stone_2.png)
+
+## Before and after: what a change to a generator does to its buildings
+
+Dump and render the same structures on both branches of the mod, then put each pair on one sheet:
+
+    # on the base branch, then on the branch with the change (StructureDump recompiled on each)
+    java -cp /tmp/cls:$CP StructureDump /tmp/before/json  house 11 13 2 4 oak_stone 2  tavern 13 15 2 4 oak_stone 3
+    python minetest/tools/render_layers.py /tmp/before/json /tmp/before/png --views storeys --tile 24
+    ...the same into /tmp/after...
+    python minetest/tools/before_after.py /tmp/before/png /tmp/after/png /tmp/sheets --labels antes,depois
+
+A sheet has a row of views as the structure was and, under it, the same views as it is (every
+storey by default, `--views open,storey_0` for others). `docs/examples/interiors/` was made so, for
+the furnishing pass: houses, taverns, a hall, a storehouse, a garrison and a church.
+
+![a tavern before and after its rooms were furnished](../docs/examples/interiors/taberna.png)

@@ -17,6 +17,15 @@ from .block_mapping import strip_block_state
 
 _FACING = re.compile(r"facing=(north|south|east|west)")
 _SMALL = ("torch", "dandelion", "poppy", "fern", "dead_bush", "allium", "cornflower", "oxeye_daisy", "flower_pot", "lantern")
+#: The half of a cell (sz, sx) each facing points away from.
+_BEHIND = {"east": lambda sz, sx: sx == 0, "west": lambda sz, sx: sx == 1,
+           "south": lambda sz, sx: sz == 0, "north": lambda sz, sx: sz == 1}
+
+
+def _behind(block_id: str):
+    """The half of its cell a block's facing points away from: where what hangs on a wall hangs."""
+    facing = _FACING.search(block_id)
+    return _BEHIND[facing.group(1) if facing else "north"]
 
 
 def _cells(block_id: str) -> list[tuple[int, int, int]]:
@@ -38,21 +47,16 @@ def _cells(block_id: str) -> list[tuple[int, int, int]]:
     if name.endswith("_trapdoor"):
         if "open=true" in block_id:
             # An open trapdoor stands against the side its facing points away from.
-            facing = _FACING.search(block_id)
-            against = {"east": lambda sz, sx: sx == 0, "west": lambda sz, sx: sx == 1,
-                       "south": lambda sz, sx: sz == 0, "north": lambda sz, sx: sz == 1}[
-                facing.group(1) if facing else "north"]
+            against = _behind(block_id)
             return [c for c in full if against(c[1], c[2])]
         layer = 1 if "half=top" in block_id else 0
         return [c for c in full if c[0] == layer]
     if name.endswith("_shelf"):
-        # A shelf hangs on the wall behind it: the half of its cell its facing points away from.
-        facing = _FACING.search(block_id)
-        against = {"east": lambda sz, sx: sx == 0, "west": lambda sz, sx: sx == 1,
-                   "south": lambda sz, sx: sz == 0, "north": lambda sz, sx: sz == 1}[
-            facing.group(1) if facing else "north"]
+        # A shelf hangs on the wall behind it.
+        against = _behind(block_id)
         return [c for c in full if against(c[1], c[2])]
     if name == "lantern" and "hanging=true" in block_id:
+        # Under the ceiling, not on the floor.
         return [(1, 0, 0)]
     if name.endswith("_fence"):
         # A rail at half-block resolution: the lower layer, low enough to read as a fence, not a wall.
