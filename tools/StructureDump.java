@@ -53,6 +53,38 @@ public class StructureDump {
                 }
                 json.append(']');
             }
+            json.append("]");
+            // What each cell is for and which cells are indoors: the layered views (render_layers.py)
+            // take the roof or the walls off by role, never by the block a role became.
+            var cells = built.plan().grid();
+            var indoors = Indoors.of(built.plan());
+            json.append(",\"roles\":[");
+            for (int y = 0; y < h; y++) {
+                json.append(y > 0 ? "," : "").append('[');
+                for (int z = 0; z < d; z++) {
+                    json.append(z > 0 ? "," : "").append('[');
+                    for (int x = 0; x < w; x++) {
+                        json.append(x > 0 ? "," : "").append('"').append(cells.role(x, y, z).name()).append('"');
+                    }
+                    json.append(']');
+                }
+                json.append(']');
+            }
+            json.append("],\"indoors\":[");
+            boolean first = true;
+            for (var cell : indoors) {
+                json.append(first ? "" : ",").append('[').append(cell.x()).append(',').append(cell.y()).append(',')
+                        .append(cell.z()).append(']');
+                first = false;
+            }
+            json.append("],\"furniture\":[");
+            first = true;
+            for (Role role : Role.values()) {
+                if (role.matter() == Role.Matter.FURNITURE) {
+                    json.append(first ? "" : ",").append('"').append(role.name()).append('"');
+                    first = false;
+                }
+            }
             json.append("]}");
             Files.writeString(outDir.resolve(name + ".json"), json.toString());
             System.out.println("WROTE " + name + " " + w + "x" + h + "x" + d + " front=" + blueprint.front());
