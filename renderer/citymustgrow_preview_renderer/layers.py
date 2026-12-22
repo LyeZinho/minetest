@@ -19,7 +19,8 @@ FLOOR = frozenset({"FLOOR", "STEP", "HATCH"})
 #: The land and what grows or lies on it: never hidden.
 GROUND = frozenset({"GROUND", "TRACK", "PAVING", "FARMLAND", "WATER", "CROP", "BUSH", "DECK"})
 #: What stands in a room besides the furniture proper (the dump names the furniture roles itself).
-FITTINGS = frozenset({"LIGHT", "LANTERN", "HAY", "CHAIN", "LUMBER", "TARGET"})
+FITTINGS = frozenset({"LIGHT", "LANTERN", "HAY", "CHAIN", "LUMBER", "TARGET", "CARPET", "CARPET_B", "CARPET_C", "HOOD",
+                      "LAMP", "POT"})
 #: Nothing there.
 EMPTY = frozenset({"", "OUTSIDE", "CLEAR"})
 

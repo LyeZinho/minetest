@@ -17,6 +17,9 @@
   "minecraft:acacia_planks": {
     "all": "acacia_planks"
   },
+  "minecraft:acacia_shelf": {
+    "all": "stripped_acacia_log"
+  },
   "minecraft:acacia_slab": {
     "all": "acacia_planks"
   },
@@ -49,6 +52,9 @@
   },
   "minecraft:birch_planks": {
     "all": "birch_planks"
+  },
+  "minecraft:birch_shelf": {
+    "all": "stripped_birch_log"
   },
   "minecraft:birch_slab": {
     "all": "birch_planks"
@@ -113,6 +119,9 @@
   "minecraft:cherry_planks": {
     "all": "cherry_planks"
   },
+  "minecraft:cherry_shelf": {
+    "all": "stripped_cherry_log"
+  },
   "minecraft:cherry_slab": {
     "all": "cherry_planks"
   },
@@ -164,6 +173,9 @@
   },
   "minecraft:dark_oak_planks": {
     "all": "dark_oak_planks"
+  },
+  "minecraft:dark_oak_shelf": {
+    "all": "stripped_dark_oak_log"
   },
   "minecraft:dark_oak_slab": {
     "all": "dark_oak_planks"
@@ -223,6 +235,9 @@
   "minecraft:jungle_planks": {
     "all": "jungle_planks"
   },
+  "minecraft:jungle_shelf": {
+    "all": "stripped_jungle_log"
+  },
   "minecraft:jungle_slab": {
     "all": "jungle_planks"
   },
@@ -271,6 +286,9 @@
   "minecraft:mangrove_planks": {
     "all": "mangrove_planks"
   },
+  "minecraft:mangrove_shelf": {
+    "all": "stripped_mangrove_log"
+  },
   "minecraft:mangrove_slab": {
     "all": "mangrove_planks"
   },
@@ -307,6 +325,9 @@
   "minecraft:oak_planks": {
     "all": "oak_planks"
   },
+  "minecraft:oak_shelf": {
+    "all": "stripped_oak_log"
+  },
   "minecraft:oak_slab": {
     "all": "oak_planks"
   },
@@ -321,6 +342,27 @@
   },
   "minecraft:pink_carpet": {
     "all": "pink_wool"
+  },
+  "minecraft:potted_allium": {
+    "all": "allium"
+  },
+  "minecraft:potted_cornflower": {
+    "all": "cornflower"
+  },
+  "minecraft:potted_dandelion": {
+    "all": "dandelion"
+  },
+  "minecraft:potted_dead_bush": {
+    "all": "dead_bush"
+  },
+  "minecraft:potted_fern": {
+    "all": "fern"
+  },
+  "minecraft:potted_oxeye_daisy": {
+    "all": "oxeye_daisy"
+  },
+  "minecraft:potted_poppy": {
+    "all": "poppy"
   },
   "minecraft:purple_carpet": {
     "all": "purple_wool"
@@ -373,6 +415,9 @@
   },
   "minecraft:spruce_planks": {
     "all": "spruce_planks"
+  },
+  "minecraft:spruce_shelf": {
+    "all": "stripped_spruce_log"
   },
   "minecraft:spruce_slab": {
     "all": "spruce_planks"
