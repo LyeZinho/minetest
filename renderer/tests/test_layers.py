@@ -76,6 +76,16 @@ def test_a_partition_between_two_rooms_stays_in_the_open_view():
     assert not mask[1, 2:5, 3].any()
 
 
+@pytest.mark.parametrize("role", ["CARPET", "CARPET_B", "CARPET_C", "HOOD", "LAMP", "POT",
+                                  "PARTITION", "INNER_DOOR_LOWER", "INNER_DOOR_UPPER"])
+def test_what_furnishes_or_divides_a_room_stays_when_the_walls_come_off(role):
+    roles, indoors = house()
+    roles[1, 3, 3] = role
+    assert layers.groups(roles, indoors)[1, 3, 3] == "inside"
+    for view in ("no_walls", "interior", "open"):
+        assert not layers.hidden(roles, indoors, view)[1, 3, 3]
+
+
 def test_a_porch_post_before_the_near_wall_goes_with_it():
     roles, indoors = house()
     roles[1, 6, 3] = "POST"

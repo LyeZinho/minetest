@@ -44,6 +44,45 @@ def test_a_torch_is_one_small_cell():
     assert (_one("minecraft:torch") != "").sum() == 1
 
 
+def test_a_shelf_hangs_on_the_wall_behind_it():
+    south = _one("minecraft:oak_shelf[facing=south]")
+    assert (south != "").sum() == 4
+    assert (south[:, 0, :] != "").all() and (south[:, 1, :] == "").all()    # the north half: the wall it faces away from
+    east = _one("minecraft:spruce_shelf[facing=east]")
+    assert (east[:, :, 0] != "").all() and (east[:, :, 1] == "").all()
+
+
+def test_an_open_trapdoor_still_stands_against_the_side_behind_it():
+    west = _one("minecraft:oak_trapdoor[facing=west,open=true]")
+    assert (west[:, :, 1] != "").all() and (west[:, :, 0] == "").all()
+
+
+def test_a_hanging_lantern_is_under_the_ceiling_and_a_standing_one_on_the_floor():
+    hung = _one("minecraft:lantern[hanging=true]")
+    assert (hung != "").sum() == 1 and (hung[1] != "").sum() == 1
+    stood = _one("minecraft:lantern[hanging=false]")
+    assert (stood != "").sum() == 1 and (stood[0] != "").sum() == 1
+
+
+@pytest.mark.parametrize("flower", ["poppy", "fern", "dandelion", "allium", "cornflower", "oxeye_daisy", "dead_bush"])
+def test_a_potted_flower_is_one_small_cell(flower):
+    assert (_one(f"minecraft:potted_{flower}") != "").sum() == 1
+
+
+@pytest.mark.skipif(not TEXTURE_PACK.exists(), reason="resource pack zip not present")
+@pytest.mark.parametrize("block", [
+    "minecraft:oak_shelf[facing=south]", "minecraft:spruce_shelf[facing=east]", "minecraft:jungle_shelf[facing=north]",
+    "minecraft:potted_poppy", "minecraft:potted_fern", "minecraft:potted_oxeye_daisy", "minecraft:potted_dead_bush",
+    "minecraft:lantern[hanging=true]", "minecraft:note_block", "minecraft:spruce_log", "minecraft:oak_door[half=lower]",
+])
+def test_what_furnishes_a_room_has_a_texture_of_its_own(block):
+    mapper = BlockTextureMapper()
+    textures = ResourcePackTextures(TEXTURE_PACK, tile_size=16)
+    grid = np.full((1, 1, 1), block, dtype=object)
+    render_isometric(expand_shapes(grid), mapper, textures, tile_size=16, subdiv=2)
+    assert textures.missing_names == set()
+
+
 @pytest.mark.skipif(not TEXTURE_PACK.exists(), reason="resource pack zip not present")
 def test_a_whole_block_drawn_in_half_cells_is_the_block_drawn_whole():
     mapper = BlockTextureMapper()
